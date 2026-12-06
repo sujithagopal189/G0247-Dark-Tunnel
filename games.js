@@ -871,6 +871,8 @@
         ctx.fillRect(WIDTH - 120, 84, 100, 5);
         ctx.fillStyle = "#ee755e";
         ctx.fillRect(WIDTH - 120, 84, 100 * alert, 5);
+        ctx.fillStyle = "#c98f82";
+        ctx.fillText(alert > .7 ? "HUNTING" : alert > .3 ? "ALERT" : "QUIET", WIDTH - 18, 101);
       }
       ctx.textAlign = "left";
       ctx.fillStyle = "#f0e9ce";
@@ -909,6 +911,7 @@
       this.runPulses = 0;
       this.levelTimes = [];
       this.noise = 0;
+      this.lastKnownSound = null;
       this.shake = 0;
       this.flash = 0;
       this.message = "";
@@ -1010,6 +1013,7 @@
       };
       this.levelTime = 0;
       this.noise = 0;
+      this.lastKnownSound = null;
       this.shake = 0;
       this.flash = 0;
       this.objective = this.level.switches.length ? "Find the relays. E near a switch to engage." : "Follow the drift. Reach the exit bulkhead.";
@@ -1084,6 +1088,7 @@
       this.runPulses++;
       if (this.levels.index === 4) {
         this.noise = clamp(this.noise + 25, 0, 100);
+        this.lastKnownSound = { x: this.player.x, y: this.player.y, at: now() };
         const apex = this.level.enemies.find(enemy => enemy.type === "apex");
         if (apex) {
           apex.awake = true;
