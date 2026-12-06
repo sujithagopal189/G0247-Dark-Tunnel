@@ -835,6 +835,10 @@
         ctx.textAlign = "right";
         ctx.fillStyle = "#e8d18c";
         ctx.fillText(`SWITCHES: ${active}/${level.switches.length}`, WIDTH - 18, 50);
+        if (game.levels.index === 4) {
+          ctx.fillStyle = "#cd9c83";
+          ctx.fillText(`CORE STAGE ${Math.min(active + 1, level.switches.length)}/${level.switches.length}`, WIDTH - 18, 64);
+        }
       }
       if (level.enemies.some(enemy => enemy.type === "lurker" && enemy.awake && distance(enemy, player) < 190)) {
         ctx.textAlign = "right";
