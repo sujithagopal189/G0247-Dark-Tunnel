@@ -856,6 +856,17 @@
         ctx.fillStyle = "#e3d8bd";
         ctx.fillText(`GATE WINDOW  ${left.toFixed(1)}s`, x + 7, y + 12);
       }
+      if (level.exitOpenUntil > time) {
+        const left = level.exitOpenUntil - time;
+        const width = 145;
+        ctx.fillStyle = "rgba(5,9,10,.7)";
+        ctx.fillRect(18, 88, width, 16);
+        ctx.fillStyle = left < 3 ? "#f17b68" : "#71dfbd";
+        ctx.fillRect(18, 88, width * left / 8, 3);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#e3d8bd";
+        ctx.fillText(`EXIT OPEN  ${left.toFixed(1)}s`, 25, 101);
+      }
       if (game.levels.index === 3) {
         const wet = level.water.some(zone => distance(player, zone) < zone.r);
         ctx.textAlign = "left";
