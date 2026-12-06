@@ -1262,7 +1262,7 @@
           <h1>DARK<br><span>TUNNEL</span></h1>
           <p class="panel-copy">Five forgotten places. One failing lantern. Make your own map with sound — and listen for what answers.</p>
           <div class="level-grid">${cards}</div>
-          <div class="button-row"><button class="action" data-action="start">ENTER THE DARK <span aria-hidden="true">→</span></button><button class="action secondary" data-action="sound">SOUND ON</button></div>
+          <div class="button-row"><button class="action" data-action="start">ENTER THE DARK <span aria-hidden="true">→</span></button><button class="action secondary" data-action="sound">SOUND ${this.audio.enabled ? "ON" : "OFF"}</button></div>
           <p class="eyebrow" style="margin:22px 0 0;color:#7e8981">WASD MOVE · F LANTERN · SPACE PULSE · Q PING TONE · E INTERACT</p>
         </section>`;
     }
