@@ -855,7 +855,7 @@
         const wet = level.water.some(zone => distance(player, zone) < zone.r);
         ctx.textAlign = "left";
         ctx.fillStyle = wet ? "#75dce1" : "#7f8a84";
-        ctx.fillText(`MOISTURE  ${wet ? "HIGH" : "LOW"}`, 18, 105);
+        ctx.fillText(`MOISTURE  ${wet ? "HIGH · RIPPLE ACTIVE" : "LOW"}`, 18, 105);
       }
       if (game.levels.index === 4) {
         const alert = clamp(game.noise / 100, 0, 1);
