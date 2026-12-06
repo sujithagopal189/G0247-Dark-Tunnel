@@ -52,3 +52,5 @@ No package installation is required. Serve the folder with any static HTTP serve
 ```sh
 node --check games.js
 ```
+
+Open `tests/smoke.html` in a browser to check title-screen initialization, all five level starts and spawn collisions, pulse activation, and returning to the menu.

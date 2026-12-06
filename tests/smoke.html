@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dark Tunnel browser smoke tests</title>
+    <style>
+      body { margin: 24px; color: #e8e8df; background: #080b0c; font: 14px monospace; }
+      iframe { position: absolute; width: 1px; height: 1px; border: 0; }
+      .pass { color: #83e0b3; }
+      .fail { color: #ff8874; white-space: pre-wrap; }
+    </style>
+    <script src="smoke.js" defer></script>
+  </head>
+  <body>
+    <h1>Dark Tunnel smoke tests</h1>
+    <pre id="results" aria-live="polite">Running…</pre>
+    <iframe id="game" src="../index.html" title="Dark Tunnel test instance"></iframe>
+  </body>
+</html>
