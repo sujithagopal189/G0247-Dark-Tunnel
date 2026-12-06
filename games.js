@@ -1237,6 +1237,7 @@
         this.shake = 12;
         this.flash = .55;
         this.audio.impact();
+        this.particles.burst(zone.x, zone.y, 30, "#b79b7c", time, 115);
         if (distance(zone, this.player) < zone.r) this.damage(zone);
         this.say("Rockfall! The chamber is coming down.");
       }
