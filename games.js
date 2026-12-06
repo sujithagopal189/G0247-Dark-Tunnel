@@ -550,6 +550,7 @@
         ctx.save();
         ctx.strokeStyle = item.active ? "rgba(102,229,187,.68)" : "rgba(101,228,237,.6)";
         ctx.lineWidth = 2;
+        ctx.lineCap = "round";
         ctx.setLineDash([6, 8]);
         ctx.shadowColor = item.active ? "#70e5c4" : "#64e8f3";
         ctx.shadowBlur = 9;
