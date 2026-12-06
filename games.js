@@ -931,7 +931,7 @@
 
     frame(timestamp) {
       const time = timestamp / 1000;
-      const dt = clamp(time - this.lastTime, 0, .05);
+      const dt = clamp(time - this.lastTime, 0, 1 / 30);
       this.lastTime = time;
       if (this.state === "PLAYING") this.update(dt, time);
       this.renderer.render(this, time);
