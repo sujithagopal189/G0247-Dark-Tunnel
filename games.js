@@ -23,7 +23,7 @@
       this.cursor = 0;
     }
     burst(x, y, count, color, time, speed) {
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < Math.min(count, this.items.length); i++) {
         const particle = this.items[this.cursor];
         this.cursor = (this.cursor + 1) % this.items.length;
         const angle = Math.random() * TAU;
