@@ -1038,6 +1038,8 @@
           this.level.switches.some(item => !item.active)) {
         this.level.switches.forEach(item => { item.active = false; });
         this.level.switchDeadline = 0;
+        this.flash = .2;
+        this.shake = 3;
         this.say("The pressure sequence reset. Relays went dark.");
       }
       if (this.level.exitOpenUntil && time > this.level.exitOpenUntil && distance(this.player, this.level.exit) > 50) {
