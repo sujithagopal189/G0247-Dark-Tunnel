@@ -795,6 +795,10 @@
       ctx.fillText(game.objective, 18, 42);
       ctx.fillStyle = "#87918a";
       ctx.fillText("LANTERN", 430, 20);
+      if (player.battery < 15) {
+        ctx.fillStyle = time % 1 < .5 ? "#ff8c70" : "#b85e4f";
+        ctx.fillText("LOW", 492, 20);
+      }
       ctx.fillStyle = "#27302b";
       ctx.fillRect(430, 28, 120, 7);
       ctx.fillStyle = player.battery < 25 ? "#ee7e64" : "#e4bd76";
