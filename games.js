@@ -702,7 +702,8 @@
     drawPulseAndWallReveals(ctx, game, camera, color, time) {
       for (const wave of game.pulses.waves) {
         const alpha = clamp(1 - wave.radius / wave.range, 0, 1);
-        ctx.strokeStyle = `rgba(97,231,236,${alpha * .75})`;
+        const tint = wave.frequency === "high" ? "151,239,181" : "97,231,236";
+        ctx.strokeStyle = `rgba(${tint},${alpha * .75})`;
         ctx.lineWidth = 2;
         ctx.shadowColor = "#68e5ee";
         ctx.shadowBlur = 12;
