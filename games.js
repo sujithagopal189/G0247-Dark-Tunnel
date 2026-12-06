@@ -285,6 +285,7 @@
           } else {
             enemy.target = { x: player.x, y: player.y };
           }
+          enemy.alertUntil = time + 1.2;
         }
       }
       return true;
@@ -611,7 +612,7 @@
         ctx.rotate(Math.sin(time * 2 + enemy.x) * .1);
         ctx.fillStyle = color;
         ctx.shadowColor = color;
-        ctx.shadowBlur = enemy.awake ? 14 : 5;
+        ctx.shadowBlur = enemy.alertUntil > time ? 22 : enemy.awake ? 14 : 5;
         const count = enemy.type === "swarm" ? 3 : 1;
         for (let i = 0; i < count; i++) {
           const offset = count === 1 ? 0 : (i - 1) * 9;
