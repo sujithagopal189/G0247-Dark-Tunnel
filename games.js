@@ -305,7 +305,7 @@
             wave.reflections--;
             const remainingPillars = wave.pillars.filter(point => point !== pillar);
             reflected.push({
-              x: pillar.x, y: pillar.y, radius: 0, range: 235, speed: wave.speed * .72,
+              x: pillar.x, y: pillar.y, radius: 0, range: 280, speed: wave.speed * .72,
               created: time, muffled: wave.muffled, pillars: remainingPillars, reflections: wave.reflections
             });
           }
