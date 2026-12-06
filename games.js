@@ -744,7 +744,7 @@
       const y = player.y - camera.y;
       const inMoisture = game.level.damp.some(zone => distance(player, zone) < zone.r);
       let radius = player.lantern && player.battery > 0 ? 190 : 48;
-      if (inMoisture) radius *= .76 + .16 * Math.sin(time * 17);
+      if (inMoisture || player.battery < 15) radius *= .76 + .16 * Math.sin(time * 17);
       const gradient = ctx.createRadialGradient(x, y, 4, x, y, radius);
       gradient.addColorStop(0, "rgba(2,4,4,0)");
       gradient.addColorStop(.4, "rgba(2,4,4,.34)");
