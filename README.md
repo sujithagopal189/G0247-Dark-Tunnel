@@ -33,6 +33,18 @@ The title screen includes a level selector, and each completed level reports the
 - `style.css` — Responsive layout and interface styling.
 - `games.js` — Game loop, level data, player, renderer, audio engine, pulse and particle systems, and state flow.
 
+## Development phases
+
+The Git history tracks the 30 requested milestones as `Phase NN` commits:
+
+1. Canvas loop · 2. Lantern and darkness · 3. Tunnel geometry · 4. Sonar contours · 5. Hidden hazards · 6. HUD and exit
+7. Web Audio · 8. Level configuration · 9. Switch conduits · 10. Sound-reactive lurkers · 11. Damp zones · 12. Chase tracker
+13. Resonant chambers · 14. Echo reflections · 15. Stalker awareness · 16. Recharge cells · 17. Rockfalls · 18. Catacomb balance
+19. Aqueduct walkways · 20. Water-conducted sonar · 21. Moisture flicker · 22. Timed switches · 23. Reactive swarms · 24. Aqueduct telemetry
+25. Abyssal Core stages · 26. Noise alert · 27. Final exit window · 28. Title and level selection · 29. Particle pooling · 30. Responsive rendering
+
+The phase commits are followed by documentation and browser-smoke-test commits.
+
 ## Development
 
 No package installation is required. Serve the folder with any static HTTP server, or open `index.html` directly. For a quick syntax check with Node.js:
