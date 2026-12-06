@@ -1030,9 +1030,10 @@
     canStand(x, y) {
       if (x < 0 || y < 0 || x > this.worldBounds.width || y > this.worldBounds.height) return false;
       let inside = false;
+      const clearance = this.level.width / 2 - this.player.radius;
       for (const path of this.level.paths) {
         for (let i = 0; i < path.length - 1; i++) {
-          if (pointSegmentDistance({ x, y }, path[i], path[i + 1]) < this.level.width / 2 - this.player.radius) inside = true;
+          if (pointSegmentDistance({ x, y }, path[i], path[i + 1]) <= clearance) inside = true;
         }
       }
       if (!inside) return false;
