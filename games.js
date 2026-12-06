@@ -314,12 +314,12 @@
           for (let i = 0; i < path.length - 1; i++) {
             const key = `${pathIndex}:${i}`;
             if (Math.abs(pointSegmentDistance({ x: wave.x, y: wave.y }, path[i], path[i + 1]) - wave.radius) < wave.speed * dt + 11) {
-              this.reveals.set(key, time + 2.4);
+              this.reveals.set(key, time + 3.2);
             }
           }
         }
         for (const hazard of [...level.spikes, ...level.pits]) {
-          if (Math.abs(distance(wave, hazard) - wave.radius) < wave.speed * dt + 10) hazard.revealUntil = time + 2.4;
+          if (Math.abs(distance(wave, hazard) - wave.radius) < wave.speed * dt + 10) hazard.revealUntil = time + 3.2;
         }
         for (const cell of level.cells) {
           if (Math.abs(distance(wave, cell) - wave.radius) < wave.speed * dt + 10) cell.visible = true;
@@ -697,7 +697,7 @@
         const [pathIndex, pointIndex] = key.split(":").map(Number);
         const path = game.level.paths[pathIndex];
         if (!path || !path[pointIndex + 1]) continue;
-        const alpha = clamp((expires - time) / 2.4, 0, 1) * .85;
+        const alpha = clamp((expires - time) / 3.2, 0, 1) * .85;
         ctx.strokeStyle = `rgba(92,232,238,${alpha})`;
         ctx.lineWidth = 2.2;
         ctx.shadowColor = "#64e8f3";
