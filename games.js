@@ -234,7 +234,7 @@
       const magnitude = Math.hypot(x, y);
       if (!magnitude) return false;
       const dampened = game.level.damp.some(zone => distance(this, zone) < zone.r);
-      const speed = this.speed * (dampened ? 0.82 : 1);
+      const speed = this.speed * (dampened ? 0.74 : 1);
       const dx = x / magnitude * speed * dt;
       const dy = y / magnitude * speed * dt;
       let moved = false;
