@@ -805,8 +805,9 @@
       ctx.fillRect(430, 28, 120 * player.battery / 100, 7);
       ctx.fillStyle = "#d8d8ca";
       ctx.fillText(`${Math.ceil(player.battery)}%`, 557, 35);
-      ctx.fillStyle = game.pulses.ready ? "#74d8d1" : "#75827c";
-      ctx.fillText(`PING ${game.pulseTone.toUpperCase()} ${game.pulses.ready ? "READY" : "CHARGING"}`, 616, 20);
+      const pulseReady = game.pulses.ready && game.pulses.used < level.pulseCap;
+      ctx.fillStyle = pulseReady ? "#74d8d1" : "#75827c";
+      ctx.fillText(`PING ${game.pulseTone.toUpperCase()} ${pulseReady ? "READY" : game.pulses.ready ? "EMPTY" : "CHARGING"}`, 616, 20);
       ctx.fillStyle = "#c7d0c8";
       ctx.fillText(game.level.pulseCap === Infinity ? "∞" : `${Math.max(0, level.pulseCap - game.pulses.used)} LEFT`, 616, 38);
       if (level.switches.length) {
