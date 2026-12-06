@@ -609,6 +609,15 @@
         const color = enemy.type === "apex" ? "#ff6559" : enemy.type === "swarm" ? "#b1f0bc" : "#c5a6ff";
         ctx.save();
         ctx.translate(enemy.x, enemy.y);
+        if (enemy.type === "stalker") {
+          const heading = Math.atan2(game.player.y - enemy.y, game.player.x - enemy.x);
+          ctx.fillStyle = "rgba(197,166,255,.07)";
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, 82, heading - .42, heading + .42);
+          ctx.closePath();
+          ctx.fill();
+        }
         ctx.rotate(Math.sin(time * 2 + enemy.x) * .1);
         ctx.fillStyle = color;
         ctx.shadowColor = color;
