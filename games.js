@@ -674,13 +674,13 @@
         ctx.shadowColor = color.glow;
         ctx.shadowBlur = 8 + Math.sin(time * 2) * 4;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 23, 0, TAU);
+        ctx.arc(p.x, p.y, 26, 0, TAU);
         ctx.fill();
         ctx.stroke();
         ctx.shadowBlur = 0;
         ctx.strokeStyle = "rgba(229,219,255,.4)";
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 31, 0, TAU);
+        ctx.arc(p.x, p.y, 37, 0, TAU);
         ctx.stroke();
       }
     }
