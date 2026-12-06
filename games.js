@@ -821,6 +821,11 @@
         ctx.fillStyle = "#e8d18c";
         ctx.fillText(`SWITCHES: ${active}/${level.switches.length}`, WIDTH - 18, 50);
       }
+      if (level.enemies.some(enemy => enemy.type === "lurker" && enemy.awake && distance(enemy, player) < 190)) {
+        ctx.textAlign = "right";
+        ctx.fillStyle = time % .6 < .3 ? "#ff8c70" : "#c15f4f";
+        ctx.fillText("LURKER NEAR", WIDTH - 18, 67);
+      }
       if (level.switchDeadline && level.switchDeadline > time) {
         const left = level.switchDeadline - time;
         const x = 18, y = 69, width = 145;
