@@ -1160,6 +1160,7 @@
       cell.collected = true;
       this.player.battery = Math.min(100, this.player.battery + cell.amount);
       this.audio.tone(760, .3, "sine", .08, 1080);
+      this.particles.burst(cell.x, cell.y, 12, "#f6d582", now(), 46);
       this.say(`Lantern cell +${cell.amount}%`);
     }
 
