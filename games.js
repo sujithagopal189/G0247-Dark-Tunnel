@@ -264,8 +264,8 @@
       if (this.cooldown > 0 || this.used >= level.pulseCap) return false;
       const wet = level.water.some(zone => distance(player, zone) < zone.r);
       const muffled = level.damp.some(zone => distance(player, zone) < zone.r);
-      const range = (muffled ? 265 : 510) * (wet ? 1.4 : 1);
-      const wave = { x: player.x, y: player.y, radius: 0, range, speed: wet ? 720 : 540, created: time, muffled, frequency };
+      const range = (muffled ? 265 : 510) * (wet ? 1.55 : 1);
+      const wave = { x: player.x, y: player.y, radius: 0, range, speed: wet ? 800 : 540, created: time, muffled, frequency };
       this.cooldown = 1.1;
       this.used++;
       audio.pulse(muffled);
