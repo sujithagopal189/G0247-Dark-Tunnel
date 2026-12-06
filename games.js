@@ -337,7 +337,10 @@
     constructor() { this.index = 0; }
     get current() { return LEVELS[this.index]; }
     get name() { return `LEVEL ${this.index + 1}`; }
-    load(index) { this.index = clamp(index, 0, LEVELS.length - 1); return this.current; }
+    load(index) {
+      this.index = Math.floor(clamp(Number(index) || 0, 0, LEVELS.length - 1));
+      return this.current;
+    }
     get final() { return this.index === LEVELS.length - 1; }
   }
 
