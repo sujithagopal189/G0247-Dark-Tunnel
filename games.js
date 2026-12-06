@@ -434,6 +434,11 @@
         ctx.beginPath();
         ctx.ellipse(zone.x, zone.y, zone.r * 1.8, zone.r * .46, .2, 0, TAU);
         ctx.fill();
+        ctx.strokeStyle = "rgba(135,214,208,.18)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(zone.x, zone.y, zone.r * 1.95, zone.r * .52, .2, 0, TAU);
+        ctx.stroke();
         for (let i = 0; i < 4; i++) {
           ctx.strokeStyle = `rgba(105,220,221,${.1 + .08 * Math.sin(time * 2 + i)})`;
           ctx.beginPath();
