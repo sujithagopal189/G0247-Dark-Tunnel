@@ -946,6 +946,11 @@
           this.pulseTone = this.pulseTone === "low" ? "high" : "low";
           this.say(`High pings scatter swarms. Current tone: ${this.pulseTone}.`);
         }
+        if (!event.repeat && this.state === "MENU" && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
+          const direction = event.key === "ArrowRight" ? 1 : -1;
+          this.selectedLevel = (this.selectedLevel + direction + LEVELS.length) % LEVELS.length;
+          this.renderMenu();
+        }
         if (event.key === "Escape" && this.state === "PLAYING") this.showPause();
         if (event.key === "Enter" && this.state === "MENU") this.startLevel(this.selectedLevel || 0);
       });
