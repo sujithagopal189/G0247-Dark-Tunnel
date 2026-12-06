@@ -1188,7 +1188,7 @@
         }
         if (enemy.type === "swarm" && !enemy.target) enemy.target = { x: enemy.home.x, y: enemy.home.y };
         if (!enemy.target) continue;
-        const speed = enemy.type === "apex" ? 95 + this.noise * .8 : enemy.type === "swarm" ? 70 : enemy.type === "lurker" ? 75 : 63;
+        const speed = enemy.type === "apex" ? 95 + this.noise * .8 : enemy.type === "swarm" ? 70 : enemy.type === "lurker" ? 75 : 58;
         const dx = this.player.x - enemy.x;
         const dy = this.player.y - enemy.y;
         const d = Math.hypot(dx, dy) || 1;
