@@ -349,6 +349,7 @@
     constructor(canvas) {
       this.canvas = canvas;
       this.ctx = canvas.getContext("2d");
+      this.ctx.imageSmoothingEnabled = true;
       this.dpr = Math.min(window.devicePixelRatio || 1, 2);
       this.noise = Array.from({ length: 42 }, (_, i) => ({
         x: (i * 197 + 31) % 1800, y: (i * 127 + 83) % 1100, r: 1 + (i % 3)
