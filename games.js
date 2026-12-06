@@ -1145,7 +1145,7 @@
 
     updateHazards(time) {
       for (const hazard of [...this.level.spikes, ...this.level.pits]) {
-        if (distance(this.player, hazard) < hazard.r + this.player.radius * .45 && time - (hazard.hitAt || 0) > 1.25) {
+        if (distance(this.player, hazard) < hazard.r + this.player.radius * .45 && time - (hazard.hitAt || 0) > 1.5) {
           hazard.hitAt = time;
           this.damage(hazard);
         }
